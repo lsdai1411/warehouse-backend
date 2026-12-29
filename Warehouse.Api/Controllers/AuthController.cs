@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Warehouse.Api.Auth;
 using Warehouse.Api.Dtos;
 using Warehouse.Api.Services;
 
@@ -10,6 +12,7 @@ namespace Warehouse.Api.Controllers;
 public class AuthController(IAuthService auth) : ControllerBase
 {
     [HttpPost("register")]
+    [EnableRateLimiting(AuthRateLimits.Register)]
     public async Task<ActionResult<UserDto>> Register(RegisterRequest request)
     {
         var user = await auth.RegisterAsync(request);
@@ -19,6 +22,7 @@ public class AuthController(IAuthService auth) : ControllerBase
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting(AuthRateLimits.Login)]
     public async Task<ActionResult<LoginResponse>> Login(LoginRequest request)
     {
         var (response, error) = await auth.LoginAsync(request);

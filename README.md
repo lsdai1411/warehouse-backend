@@ -42,5 +42,6 @@ không đổi mật khẩu đã lưu trong CSDL.
 
 ## Cấu hình
 `appsettings.json`: `Cors:Origins` (địa chỉ front-end, mặc định http://localhost:5173),
-`Jwt:Issuer`, `Jwt:Audience`, `Jwt:ExpiresMinutes`, `Admin:Username`.
+`Jwt:Issuer`, `Jwt:Audience`, `Jwt:ExpiresMinutes`, `Admin:Username`,
+`RateLimit:LoginPerMinute` (10), `RateLimit:RegisterPerMinute` (5): số lần mỗi phút cho mỗi IP, vượt thì trả 429.
 Bí mật chỉ nằm trong `.env` và user-secrets.
