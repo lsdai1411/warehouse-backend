@@ -22,16 +22,16 @@ Cập nhật: 29/12/2026. Số mục theo báo cáo rà soát khung.
 
 Front-end không cần sửa trong đợt 1.
 
-## Đợt 2: gia cố (CHƯA LÀM)
-- 8: giới hạn số lần đăng nhập, đăng ký.
-- 9: giới hạn mật khẩu theo 72 byte.
-- 10: lỗi 400 bằng tiếng Việt, front-end hiện đúng lỗi từng trường.
-- 14: đăng xuất ở tab này thì tab kia cũng phải nhận; tải lại khi API tắt thì về Đăng nhập
-  phải báo lý do.
-- 15: đăng nhập user không tồn tại và user có thật tốn thời gian như nhau
-  (đề xuất: verify với hash giả).
-- 16: `engines` và README front-end ghi đúng phiên bản Node (ESLint 10 cần >= 22.13).
-- 17: chỉ xóa cấu hình log lặp (`appsettings.Development.json`), giữ `Roles`.
+## Đợt 2: gia cố (XONG, đã push)
+| Mục | Commit | Kết quả đã thử |
+|---|---|---|
+| 8. Giới hạn đăng nhập (10/phút), đăng ký (5/phút) theo IP | backend `660219a` | Vượt thì 429 kèm Retry-After, đợi 1 phút đăng nhập lại được |
+| 9. Mật khẩu tối đa 72 byte | backend `ad8dbbc` | 72 byte nhận, 73 byte 400, thêm đuôi vào mật khẩu 72 byte bị 401 |
+| 10. Lỗi 400 tiếng Việt, hiện theo từng trường | backend `b18e635`, frontend `0a99422` | Thử trên Chrome đạt |
+| 14. Đồng bộ đăng xuất giữa các tab; báo lý do khi API tắt | frontend `899a3f7` | Thử trên Chrome đạt |
+| 15. Thời gian đăng nhập như nhau | backend `3a3222c` | Trung vị 106 ms và 104 ms |
+| 16. Phiên bản Node `^22.18.0 \|\| >=24` | frontend `0fea821` | Cao hơn dự kiến 22.13 vì `hashery`, `hookified` (do ESLint kéo vào) đòi 22.18 |
+| 17. Xóa `appsettings.Development.json`, giữ `Roles` | backend `9e4ab63` | Build, health, Swagger đạt |
 
 ## Đợt 3: khóa nền móng (CHƯA LÀM)
 - 13: thêm file solution và project xUnit, test trên SQL Server thật (CSDL test riêng):
@@ -52,16 +52,15 @@ Front-end không cần sửa trong đợt 1.
 - Mục 18: API dùng tài khoản `sa`; tên project và cổng Docker cố định; font icon làm `dist`
   nặng khoảng 4,4 MB. Xử lý trước khi triển khai.
 
-## Lưu ý đang chờ người dùng
-1. **Dữ liệu lạ trong CSDL dev:** trước khi áp migration đợt 1 có 2 user, 1 sản phẩm,
-   1 phiếu, 1 dòng chi tiết; lúc rà soát chỉ có `admin`. Trợ lý không tạo dữ liệu này
-   trên CSDL dev và đã để nguyên. Cần xác nhận nguồn gốc.
-2. **Chứng chỉ dev:** khi dựng môi trường thử với `HOME` tạm, .NET báo đã cài một chứng chỉ
-   HTTPS development. Chưa kiểm tra nó nằm ở đâu.
-3. **Volume `warehouse-verify_sqlserver_data` chưa xóa:** chỉ chứa dữ liệu thử, container đã tắt.
-   Đang chờ đồng ý để chạy `docker compose -p warehouse-verify down -v`.
-   File `.env` và cấu hình của môi trường thử nằm trong `/private/tmp`, có thể mất sau khi
-   khởi động lại máy; khi đó phải xóa volume này và dựng lại (vẫn cần hỏi trước).
+## Lưu ý
+1. **"Dữ liệu lạ trong CSDL dev" là báo nhầm, đã đóng.** Lệnh đếm chạy nhầm vào container thử
+   do còn biến `COMPOSE_PROJECT_NAME`. CSDL dev chỉ có `admin`; bảng Products, Vouchers,
+   VoucherDetails chưa từng có dòng nào. Khi dùng môi trường thử, luôn chỉ định `-p`.
+2. **Chứng chỉ dev, đã kiểm tra:** chỉ có một chứng chỉ `CN=localhost` tạo ngày 09/11/2026
+   (trước đợt vá), trong login keychain và `~/.aspnet/dev-certs/https`. Không thấy chứng chỉ
+   mới còn lại từ lần dựng môi trường thử. Không xóa gì.
+3. **Môi trường thử `warehouse-verify`:** bản cũ đã xóa (có đồng ý). Đợt 2 dựng bản mới, container
+   đã tắt, volume `warehouse-verify_sqlserver_data` còn để dùng cho đợt 3. Xóa thì phải hỏi trước.
 
 ## Chạy lại sau khi khởi động máy
 Mở Docker Desktop, rồi:
