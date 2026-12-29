@@ -14,6 +14,9 @@ namespace Warehouse.Api.Services;
 
 public class AuthService(AppDbContext db, IOptions<JwtOptions> jwt, IConfiguration config) : IAuthService
 {
+    // Băm sẵn để tên không tồn tại cũng tốn thời gian kiểm tra như tên có thật
+    private static readonly string DummyHash = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString());
+
     public async Task<UserDto?> RegisterAsync(RegisterRequest request)
     {
         if (AdminSeeder.IsReservedUsername(request.Username, config)
@@ -38,8 +41,8 @@ public class AuthService(AppDbContext db, IOptions<JwtOptions> jwt, IConfigurati
         var user = await db.Users.AsNoTracking()
             .SingleOrDefaultAsync(u => u.Username == request.Username);
 
-        if (user is null || PasswordRules.IsTooLong(request.Password)
-            || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+        var passwordMatches = BCrypt.Net.BCrypt.Verify(request.Password, user?.PasswordHash ?? DummyHash);
+        if (user is null || !passwordMatches || PasswordRules.IsTooLong(request.Password))
             return (null, LoginError.InvalidCredentials);
 
         // Chỉ báo "chưa kích hoạt" sau khi mật khẩu đúng
