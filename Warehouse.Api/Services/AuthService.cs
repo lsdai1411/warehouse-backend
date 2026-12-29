@@ -53,6 +53,16 @@ public class AuthService(AppDbContext db, IOptions<JwtOptions> jwt) : IAuthServi
         return user is { IsActive: true } ? ToDto(user) : null;
     }
 
+    public async Task<bool> IsTokenValidAsync(int userId, string? role)
+    {
+        var user = await db.Users.AsNoTracking()
+            .Where(u => u.Id == userId)
+            .Select(u => new { u.Role, u.IsActive })
+            .SingleOrDefaultAsync();
+
+        return user is { IsActive: true } && user.Role.ToString() == role;
+    }
+
     private string CreateToken(User user, DateTime expiresAt)
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Value.Key));

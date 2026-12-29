@@ -41,6 +41,19 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             NameClaimType = "userId",
             RoleClaimType = "role"
         };
+        // Kiểm tra lại CSDL để khóa tài khoản và đổi vai trò có hiệu lực ngay
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = async context =>
+            {
+                var auth = context.HttpContext.RequestServices.GetRequiredService<IAuthService>();
+                if (!int.TryParse(context.Principal?.FindFirst("userId")?.Value, out var userId)
+                    || !await auth.IsTokenValidAsync(userId, context.Principal.FindFirst("role")?.Value))
+                {
+                    context.Fail("Token không còn hiệu lực.");
+                }
+            }
+        };
     });
 builder.Services.AddScoped<IAuthService, AuthService>();
 

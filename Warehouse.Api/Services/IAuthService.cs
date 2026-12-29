@@ -10,4 +10,6 @@ public interface IAuthService
     Task<UserDto?> RegisterAsync(RegisterRequest request);
     Task<(LoginResponse? Response, LoginError Error)> LoginAsync(LoginRequest request);
     Task<UserDto?> GetByIdAsync(int id);
+    /// <summary>Token còn hiệu lực khi tài khoản đang hoạt động và vai trò chưa đổi.</summary>
+    Task<bool> IsTokenValidAsync(int userId, string? role);
 }
