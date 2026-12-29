@@ -4,12 +4,19 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Warehouse.Api.Auth;
 using Warehouse.Api.Data;
+using Warehouse.Api.Middleware;
 using Warehouse.Api.OpenApi;
 using Warehouse.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
+
+var corsOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+    policy.WithOrigins(corsOrigins).AllowAnyHeader().AllowAnyMethod()));
+
 builder.Services.AddOpenApi(options => options.AddBearerAuth());
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
@@ -41,6 +48,10 @@ var app = builder.Build();
 
 await AdminSeeder.SeedAsync(app.Services, app.Configuration);
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+// Lỗi không có nội dung (401, 403, 404...) cũng trả ProblemDetails
+app.UseStatusCodePages();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -48,6 +59,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Warehouse API v1"));
 }
 
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
