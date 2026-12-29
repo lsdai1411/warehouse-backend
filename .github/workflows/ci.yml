@@ -1,0 +1,44 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # Mật khẩu sinh ngẫu nhiên mỗi lần chạy, chỉ sống cùng máy ảo này
+      - name: Khởi động SQL Server
+        run: |
+          password="Ci_$(openssl rand -hex 16)aA1"
+          echo "::add-mask::$password"
+          docker run -d --name sqlserver -p 1433:1433 \
+            -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$password" \
+            mcr.microsoft.com/mssql/server:2022-latest
+          for i in $(seq 1 60); do
+            docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$password" -Q 'SELECT 1' -b >/dev/null 2>&1 && ready=1 && break
+            sleep 2
+          done
+          [ "${ready:-}" = 1 ] || { docker logs --tail 50 sqlserver; exit 1; }
+          echo "WAREHOUSE_TEST_CONNECTION=Server=localhost,1433;Database=WarehouseTest;User Id=sa;Password=$password;TrustServerCertificate=True" >> "$GITHUB_ENV"
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Lint (định dạng mã)
+        run: dotnet format --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      - name: Test
+        run: dotnet test --no-build -c Release
