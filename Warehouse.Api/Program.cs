@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Warehouse.Api.Auth;
+using Warehouse.Api.Common;
 using Warehouse.Api.Data;
 using Warehouse.Api.Middleware;
 using Warehouse.Api.OpenApi;
@@ -10,7 +11,8 @@ using Warehouse.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options => options.InvalidModelStateResponseFactory = ValidationProblems.Create);
 builder.Services.AddProblemDetails();
 
 var corsOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
