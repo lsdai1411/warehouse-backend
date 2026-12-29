@@ -41,6 +41,8 @@ Test chạy trên SQL Server thật, vào CSDL riêng `WarehouseTest` (tự tạ
 không bị xóa sau khi chạy). Mặc định dùng `localhost:1433` với mật khẩu trong `.env`; muốn dùng
 máy chủ khác thì đặt biến `WAREHOUSE_TEST_CONNECTION` (tên CSDL phải kết thúc bằng `Test`).
 
+Cảnh báo khi build được tính là lỗi (`Directory.Build.props`).
+
 ## API hiện có
 | Phương thức | Đường dẫn | Quyền |
 |---|---|---|

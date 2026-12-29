@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Áp dụng cho mọi project; không tắt cảnh báo, sửa nguyên nhân -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>
