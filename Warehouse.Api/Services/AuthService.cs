@@ -11,11 +11,12 @@ using Warehouse.Api.Entities;
 
 namespace Warehouse.Api.Services;
 
-public class AuthService(AppDbContext db, IOptions<JwtOptions> jwt) : IAuthService
+public class AuthService(AppDbContext db, IOptions<JwtOptions> jwt, IConfiguration config) : IAuthService
 {
     public async Task<UserDto?> RegisterAsync(RegisterRequest request)
     {
-        if (await db.Users.AnyAsync(u => u.Username == request.Username))
+        if (AdminSeeder.IsReservedUsername(request.Username, config)
+            || await db.Users.AnyAsync(u => u.Username == request.Username))
             return null;
 
         var user = new User

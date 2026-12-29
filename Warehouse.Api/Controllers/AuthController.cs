@@ -14,7 +14,7 @@ public class AuthController(IAuthService auth) : ControllerBase
     {
         var user = await auth.RegisterAsync(request);
         return user is null
-            ? Problem("Tên đăng nhập đã tồn tại.", statusCode: StatusCodes.Status409Conflict)
+            ? Problem("Tên đăng nhập đã tồn tại hoặc không được phép dùng.", statusCode: StatusCodes.Status409Conflict)
             : StatusCode(StatusCodes.Status201Created, user);
     }
 
