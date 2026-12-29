@@ -32,7 +32,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.Name).HasMaxLength(200);
             e.Property(x => x.Unit).HasMaxLength(20);
             e.HasIndex(x => x.Sku).IsUnique();
-            e.ToTable(t => t.HasCheckConstraint("CK_Products_CurrentStock", "[CurrentStock] >= 0"));
+            e.ToTable(t =>
+            {
+                t.HasCheckConstraint("CK_Products_CurrentStock", "[CurrentStock] >= 0");
+                t.HasCheckConstraint("CK_Products_MinStock", "[MinStock] >= 0");
+            });
         });
 
         builder.Entity<Voucher>(e =>
@@ -45,6 +49,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.Code).IsUnique();
             e.HasOne(x => x.CreatedBy).WithMany()
                 .HasForeignKey(x => x.CreatedById).OnDelete(DeleteBehavior.Restrict);
+            e.ToTable(t =>
+            {
+                t.HasCheckConstraint("CK_Vouchers_Type", InList<VoucherType>("Type"));
+                t.HasCheckConstraint("CK_Vouchers_Status", InList<VoucherStatus>("Status"));
+            });
         });
 
         builder.Entity<VoucherDetail>(e =>
@@ -53,7 +62,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(x => x.VoucherId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne(x => x.Product).WithMany()
                 .HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);
-            e.ToTable(t => t.HasCheckConstraint("CK_VoucherDetails_Quantity", "[Quantity] > 0"));
+            // Một sản phẩm chỉ xuất hiện một dòng trong mỗi phiếu
+            e.HasIndex(x => new { x.VoucherId, x.ProductId }).IsUnique();
+            e.ToTable(t =>
+            {
+                t.HasCheckConstraint("CK_VoucherDetails_Quantity", "[Quantity] > 0");
+                t.HasCheckConstraint("CK_VoucherDetails_UnitPrice", "[UnitPrice] >= 0");
+            });
         });
     }
+
+    // Thêm giá trị enum mới thì check constraint đổi theo, cần tạo migration
+    private static string InList<TEnum>(string column) where TEnum : struct, Enum =>
+        $"[{column}] IN ({string.Join(", ", Enum.GetNames<TEnum>().Select(n => $"'{n}'"))})";
 }

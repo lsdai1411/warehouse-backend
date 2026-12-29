@@ -64,6 +64,8 @@ namespace Warehouse.Api.Migrations
                     b.ToTable("Products", t =>
                         {
                             t.HasCheckConstraint("CK_Products_CurrentStock", "[CurrentStock] >= 0");
+
+                            t.HasCheckConstraint("CK_Products_MinStock", "[MinStock] >= 0");
                         });
                 });
 
@@ -150,7 +152,12 @@ namespace Warehouse.Api.Migrations
 
                     b.HasIndex("CreatedById");
 
-                    b.ToTable("Vouchers");
+                    b.ToTable("Vouchers", t =>
+                        {
+                            t.HasCheckConstraint("CK_Vouchers_Status", "[Status] IN ('Draft', 'Confirmed', 'Cancelled')");
+
+                            t.HasCheckConstraint("CK_Vouchers_Type", "[Type] IN ('In', 'Out')");
+                        });
                 });
 
             modelBuilder.Entity("Warehouse.Api.Entities.VoucherDetail", b =>
@@ -179,11 +186,14 @@ namespace Warehouse.Api.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.HasIndex("VoucherId");
+                    b.HasIndex("VoucherId", "ProductId")
+                        .IsUnique();
 
                     b.ToTable("VoucherDetails", t =>
                         {
                             t.HasCheckConstraint("CK_VoucherDetails_Quantity", "[Quantity] > 0");
+
+                            t.HasCheckConstraint("CK_VoucherDetails_UnitPrice", "[UnitPrice] >= 0");
                         });
                 });
 
