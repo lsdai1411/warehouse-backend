@@ -24,3 +24,10 @@
 ## Quyết định nghiệp vụ
 - Vai trò: `Admin`, `Staff`.
 - Bản đầu: phiếu được lưu với `Status = Confirmed`.
+
+## Quy trình Git
+
+- Mỗi chức năng làm trên nhánh `feature/<tên>` tách từ `develop`.
+- Chạy thử đạt mới gộp vào `develop`.
+- Chỉ gộp vào `main` khi người dùng yêu cầu.
+- Không force push.
