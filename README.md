@@ -17,6 +17,7 @@ cd Warehouse.Api
 dotnet user-secrets set "ConnectionStrings:Default" "Server=localhost,1433;Database=Warehouse;User Id=sa;Password=<mật khẩu trong .env>;TrustServerCertificate=True"
 dotnet user-secrets set "Jwt:Key" "$(openssl rand -base64 48)"
 dotnet user-secrets set "Admin:Password" "<mật khẩu admin>"
+dotnet restore
 dotnet ef database update
 ```
 
