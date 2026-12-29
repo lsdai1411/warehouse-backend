@@ -2,7 +2,14 @@
 
 Cập nhật: 29/12/2026. Số mục theo báo cáo rà soát khung.
 
-**Trạng thái: cả 3 đợt đã xong trên `lesydai`, chưa gộp vào `develop`/`main`.**
+**Trạng thái: bước 1 và 2 đã xong. Cả 3 đợt vá đã gộp từ `lesydai` vào `develop`, `main` chưa đổi.**
+
+## Theo bước
+| Bước | Trạng thái |
+|---|---|
+| 1 | Xong |
+| 2 | Xong |
+| 10 | Chưa làm. Có thêm việc: **Vitest cho front-end** (chạy trong GitHub Actions cùng lint và build) |
 
 ## Quy định của đợt vá
 - TUYỆT ĐỐI không thêm chức năng mới: không làm hàng hóa, phiếu, thống kê, tài khoản,
@@ -61,8 +68,8 @@ kiểm tra định dạng và build.
 2. **Chứng chỉ dev, đã kiểm tra:** chỉ có một chứng chỉ `CN=localhost` tạo ngày 09/11/2026
    (trước đợt vá), trong login keychain và `~/.aspnet/dev-certs/https`. Không thấy chứng chỉ
    mới còn lại từ lần dựng môi trường thử. Không xóa gì.
-3. **Môi trường thử `warehouse-verify`:** bản cũ đã xóa (có đồng ý). Đợt 2 dựng bản mới, container
-   đã tắt, volume `warehouse-verify_sqlserver_data` vẫn còn. Xóa thì phải hỏi trước.
+3. **Môi trường thử `warehouse-verify` đã xóa** (container, volume, network), có đồng ý.
+   CSDL dev `Warehouse` và volume `warehouse_sqlserver_data` không bị đụng.
 4. **CSDL `WarehouseTest`** được tạo trên SQL Server dev khi chạy `dotnet test`; chỉ chứa dữ liệu
    test và tích lũy qua các lần chạy.
 
