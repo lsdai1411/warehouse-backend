@@ -2,6 +2,8 @@
 
 Cập nhật: 29/12/2026. Số mục theo báo cáo rà soát khung.
 
+**Trạng thái: cả 3 đợt đã xong trên `lesydai`, chưa gộp vào `develop`/`main`.**
+
 ## Quy định của đợt vá
 - TUYỆT ĐỐI không thêm chức năng mới: không làm hàng hóa, phiếu, thống kê, tài khoản,
   màn đăng ký hay API mới.
@@ -33,18 +35,18 @@ Front-end không cần sửa trong đợt 1.
 | 16. Phiên bản Node `^22.18.0 \|\| >=24` | frontend `0fea821` | Cao hơn dự kiến 22.13 vì `hashery`, `hookified` (do ESLint kéo vào) đòi 22.18 |
 | 17. Xóa `appsettings.Development.json`, giữ `Roles` | backend `9e4ab63` | Build, health, Swagger đạt |
 
-## Đợt 3: khóa nền móng (CHƯA LÀM)
-- 13: thêm file solution và project xUnit, test trên SQL Server thật (CSDL test riêng):
-  đăng nhập, phân quyền, tài khoản bị khóa, ràng buộc CSDL, UTC.
-- Test kiến trúc: Controller không dùng `AppDbContext`. Warning là lỗi khi build.
-- ESLint: axios chỉ trong `api/`, file tối đa 200 dòng.
-- GitHub Actions cho cả 2 repo: build, test, lint. Không ghi mật khẩu thật vào workflow.
+## Đợt 3: khóa nền móng (XONG, đã push)
+| Việc | Commit | Kết quả đã thử |
+|---|---|---|
+| 13. `Warehouse.slnx`, project xUnit, test trên SQL Server thật (CSDL `WarehouseTest`) | backend `f5f9170` | Đăng nhập, phân quyền, khóa tài khoản, ràng buộc, UTC |
+| Test kiến trúc: Controller không dùng `AppDbContext` | backend `74d2a44` | Cố tình vi phạm thì test fail |
+| Cảnh báo là lỗi khi build | backend `5373c1f` | Cố tình tạo cảnh báo thì build fail |
+| ESLint: axios chỉ trong `api/`, file tối đa 200 dòng | frontend `5788acf` | Cố tình vi phạm thì lint báo lỗi |
+| GitHub Actions | backend `21b8161`, frontend `38eb62a` | Xem tab Actions của mỗi repo |
+| `CLAUDE.md`: tồn kho, quy ước thư mục và tên file, nhánh `lesydai` | cả hai repo | |
 
-### Ghi vào CLAUDE.md (CHƯA LÀM)
-- Mục 7 và 2: tồn chỉ đổi qua phiếu, trong một transaction, không âm; xuất kho dùng UPDATE có
-  điều kiện; bản đầu chưa hủy phiếu.
-- Quy ước thư mục, tên file, quy trình nhánh `lesydai`
-  (`CLAUDE.md` hiện còn ghi quy trình `feature/<tên>`).
+Front-end chưa có bộ test (yêu cầu test nằm ở mục 13, phía back-end); CI front-end chạy lint,
+kiểm tra định dạng và build.
 
 ## Để lại, chưa làm trong đợt vá
 - Mục 11: phiếu thiếu ngày chứng từ, người/ngày hủy và duyệt; chưa có index theo ngày cho báo cáo.
@@ -60,7 +62,9 @@ Front-end không cần sửa trong đợt 1.
    (trước đợt vá), trong login keychain và `~/.aspnet/dev-certs/https`. Không thấy chứng chỉ
    mới còn lại từ lần dựng môi trường thử. Không xóa gì.
 3. **Môi trường thử `warehouse-verify`:** bản cũ đã xóa (có đồng ý). Đợt 2 dựng bản mới, container
-   đã tắt, volume `warehouse-verify_sqlserver_data` còn để dùng cho đợt 3. Xóa thì phải hỏi trước.
+   đã tắt, volume `warehouse-verify_sqlserver_data` vẫn còn. Xóa thì phải hỏi trước.
+4. **CSDL `WarehouseTest`** được tạo trên SQL Server dev khi chạy `dotnet test`; chỉ chứa dữ liệu
+   test và tích lũy qua các lần chạy.
 
 ## Chạy lại sau khi khởi động máy
 Mở Docker Desktop, rồi:
