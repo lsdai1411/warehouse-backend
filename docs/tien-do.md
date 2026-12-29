@@ -1,15 +1,33 @@
-# Tiến độ: vá nền móng
+# Tiến độ đồ án Quản lý kho hàng
 
 Cập nhật: 29/12/2026. Số mục theo báo cáo rà soát khung.
 
 **Trạng thái: bước 1 và 2 đã xong. Cả 3 đợt vá đã gộp từ `lesydai` vào `develop`, `main` chưa đổi.**
 
-## Theo bước
-| Bước | Trạng thái |
-|---|---|
-| 1 | Xong |
-| 2 | Xong |
-| 10 | Chưa làm. Có thêm việc: **Vitest cho front-end** (chạy trong GitHub Actions cùng lint và build) |
+## Kế hoạch
+Làm tuần tự, không nhảy bước.
+
+| Bước | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Vá nền | Xong |
+| 2 | Test tự động và GitHub Actions | Xong |
+| 3 | Đăng nhập, đăng ký hoàn chỉnh | Chưa làm |
+| 4 | Quản lý tài khoản (Admin kích hoạt, khóa) | Chưa làm |
+| 5 | Hàng hóa (thêm, sửa, danh sách, tìm kiếm) | Chưa làm |
+| 6 | Phiếu nhập kho | Chưa làm |
+| 7 | Phiếu xuất kho (không cho xuất quá tồn) | Chưa làm |
+| 8 | Cảnh báo hàng sắp hết và Trang chủ | Chưa làm |
+| 9 | Thống kê xuất - nhập - tồn bằng bảng Vuetify | Chưa làm |
+| 10 | Hoàn thiện, Vitest cho frontend, viết báo cáo | Chưa làm |
+
+**Một bước chỉ xong khi:** API và màn hình chạy được, đã thử cả đúng lẫn sai, test và build qua,
+người dùng dùng thử và nói "đạt", đã gộp `develop` và push.
+
+Vitest cho front-end (bước 10) chạy trong GitHub Actions cùng lint và build.
+
+---
+
+# Ghi chú đợt vá nền móng (bước 1 và 2)
 
 ## Quy định của đợt vá
 - TUYỆT ĐỐI không thêm chức năng mới: không làm hàng hóa, phiếu, thống kê, tài khoản,
