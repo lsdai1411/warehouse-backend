@@ -4,6 +4,26 @@ Cập nhật: 29/12/2026. Số mục theo báo cáo rà soát khung.
 
 **Trạng thái: bước 1 và 2 đã xong. Cả 3 đợt vá đã gộp từ `lesydai` vào `develop`, `main` chưa đổi.**
 
+## Đang ở đâu (dừng nghỉ ngày 29/12/2026)
+**Đã xong bước 1 và 2. Chưa bắt đầu bước 3. Không có code dở.**
+
+**Đã xong và đã thử**
+- Vá nền 3 đợt: token, ràng buộc CSDL, UTC, giới hạn đăng nhập, lỗi 400 tiếng Việt, đồng bộ tab.
+- 25/25 test back-end; GitHub Actions xanh trên `develop` ở cả 2 repo. Người dùng đã nói "đạt".
+
+**Đã có sẵn cho bước 3** (chưa phải hoàn chỉnh)
+- API `register`, `login`, `me`; màn Đăng nhập chạy thật.
+- Màn Đăng ký mới chỉ có tiêu đề; front-end chưa gọi API `register`.
+
+**Việc tiếp theo:** bước 3, đăng nhập và đăng ký hoàn chỉnh. Chờ người dùng yêu cầu mới làm.
+
+**Trạng thái nhánh:** `develop` chứa toàn bộ code. `lesydai` backend có thêm các commit tài liệu
+(kế hoạch, ghi chú này) chưa gộp vào `develop`. `main` chưa nhận bản vá.
+
+**Đang chờ người dùng**
+- Yêu cầu bắt đầu bước 3.
+- Quyết định khi nào gộp `develop` vào `main`.
+
 ## Kế hoạch
 Làm tuần tự, không nhảy bước.
 

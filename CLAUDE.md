@@ -1,5 +1,7 @@
 # Quy tắc tổ chức code — Back-end
 
+**Đầu mỗi phiên, đọc backend/docs/tien-do.md.**
+
 ## Lệnh
 - Chạy SQL Server: `docker compose up -d --wait`
 - Build: `dotnet build`
