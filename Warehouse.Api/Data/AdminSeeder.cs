@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Warehouse.Api.Common;
 using Warehouse.Api.Entities;
 
 namespace Warehouse.Api.Data;
@@ -22,6 +23,13 @@ public static class AdminSeeder
         {
             services.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(AdminSeeder))
                 .LogWarning("Thiếu Admin:Password trong user-secrets: tài khoản admin sẽ không được tạo nếu chưa có.");
+            return;
+        }
+
+        if (PasswordRules.IsTooLong(password))
+        {
+            services.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(AdminSeeder))
+                .LogWarning("Admin:Password dài hơn 72 byte nên tài khoản admin không được tạo.");
             return;
         }
 

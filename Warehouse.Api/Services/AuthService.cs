@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using Warehouse.Api.Auth;
+using Warehouse.Api.Common;
 using Warehouse.Api.Data;
 using Warehouse.Api.Dtos;
 using Warehouse.Api.Entities;
@@ -37,7 +38,8 @@ public class AuthService(AppDbContext db, IOptions<JwtOptions> jwt, IConfigurati
         var user = await db.Users.AsNoTracking()
             .SingleOrDefaultAsync(u => u.Username == request.Username);
 
-        if (user is null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+        if (user is null || PasswordRules.IsTooLong(request.Password)
+            || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             return (null, LoginError.InvalidCredentials);
 
         // Chỉ báo "chưa kích hoạt" sau khi mật khẩu đúng

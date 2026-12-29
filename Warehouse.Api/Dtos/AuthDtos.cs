@@ -1,11 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using Warehouse.Api.Common;
 
 namespace Warehouse.Api.Dtos;
 
 public record RegisterRequest(
     [Required, StringLength(50, MinimumLength = 3), RegularExpression("^[A-Za-z0-9._-]+$")] string Username,
-    // BCrypt chỉ dùng 72 byte đầu của mật khẩu
-    [Required, StringLength(72, MinimumLength = 8)] string Password,
+    [Required, MinLength(PasswordRules.MinLength), MaxPasswordBytes] string Password,
     [Required, StringLength(100)] string FullName);
 
 public record LoginRequest(
