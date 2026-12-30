@@ -2,22 +2,35 @@
 
 Cập nhật: 30/12/2026. Số mục theo báo cáo rà soát khung.
 
-**Trạng thái: bước 1, 2, 3 đã xong. Đã gộp vào `develop`, `main` chưa nhận bước 3.**
+**Trạng thái: bước 1, 2, 3 đã xong. `develop` và `main` đã nhận bước 3 và giao diện mới.**
 
-## Đang ở đâu (ngày 30/12/2026)
-**Người dùng đã thử bước 3 và nói "đạt".** `lesydai` đã gộp vào `develop` ở cả 2 repo.
-`main` giữ nguyên, chỉ gộp khi người dùng yêu cầu. Không có code dở.
+## Đang ở đâu (dừng nghỉ ngày 30/12/2026)
+**Bước 3 xong, người dùng đã thử và nói "đạt". Chưa bắt đầu bước 4. Không có code dở.**
 
 **Bước 3 đã làm**
 - Màn Đăng ký: họ tên, tên đăng nhập, mật khẩu, nhập lại mật khẩu; lỗi tiếng Việt dưới từng ô;
   báo trùng tên, 429, mất kết nối. Xong thì về Đăng nhập và báo chờ kích hoạt.
 - Đăng nhập và Đăng ký chặn gửi trùng. API không đổi.
-- Thêm test đăng ký, đăng nhập (`RegisterTests.cs`): tổng 37/37 đạt.
-- Đã thử trên Chrome, dùng CSDL `WarehouseTest`; CSDL `Warehouse` không đổi.
+- Test đăng ký, đăng nhập (`RegisterTests.cs`): tổng 37/37 đạt.
 
-**Việc tiếp theo:** bước 4, quản lý tài khoản. Chờ người dùng yêu cầu mới làm.
+**Đã thiết kế lại giao diện Đăng nhập, Đăng ký** (chỉ front-end)
+- Khung thẻ giữa màn hình, logo SVG tự vẽ, đổi sáng/tối (nhớ sau khi tải lại), nút hiện/ẩn mật khẩu.
+- Khu "Dùng thử" chỉ có khi chạy dev và chỉ điền tên đăng nhập. Trong các tên đó mới có `admin`
+  là tài khoản thật; `hn.quanly`, `dn.nhanvien`... chưa được tạo.
 
-**Chưa làm:** quản lý tài khoản (bước 4). Muốn kích hoạt tài khoản hiện chưa có màn hình.
+**Việc tiếp theo:** bước 4. Chờ người dùng yêu cầu mới làm.
+
+## Bước 4: 3 kho, phân quyền, quản lý tài khoản (đã chốt, chưa làm)
+- Vai trò: Admin, Quản lý kho, Nhân viên kho.
+- 3 kho: Hà Nội, Đà Nẵng, TP.HCM. Tồn tính riêng từng kho; danh mục hàng dùng chung.
+- Phiếu của nhân viên phải được quản lý kho duyệt.
+- Chưa làm chuyển kho.
+
+Các quyết định này thay cho vai trò `Admin`/`Staff`, `Status = Confirmed` và
+`Products.CurrentStock` đang ghi trong `CLAUDE.md` và trong code. Cập nhật khi làm bước 4.
+
+## Việc để sau
+- Đổi mật khẩu admin.
 
 ## Kế hoạch
 Làm tuần tự, không nhảy bước.
@@ -27,7 +40,7 @@ Làm tuần tự, không nhảy bước.
 | 1 | Vá nền | Xong |
 | 2 | Test tự động và GitHub Actions | Xong |
 | 3 | Đăng nhập, đăng ký hoàn chỉnh | Xong |
-| 4 | Quản lý tài khoản (Admin kích hoạt, khóa) | Chưa làm |
+| 4 | 3 kho, phân quyền, quản lý tài khoản | Chưa làm |
 | 5 | Hàng hóa (thêm, sửa, danh sách, tìm kiếm) | Chưa làm |
 | 6 | Phiếu nhập kho | Chưa làm |
 | 7 | Phiếu xuất kho (không cho xuất quá tồn) | Chưa làm |
