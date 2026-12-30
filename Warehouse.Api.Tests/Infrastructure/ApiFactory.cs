@@ -20,6 +20,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public string AdminUsername { get; } = $"admin_{Unique()}";
 
     protected virtual int LoginPerMinute => 10_000;
+    protected virtual int RegisterPerMinute => 10_000;
 
     public static string Unique() => Guid.NewGuid().ToString("N")[..10];
 
@@ -31,7 +32,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Admin:Username", AdminUsername);
         builder.UseSetting("Admin:Password", Password);
         builder.UseSetting("RateLimit:LoginPerMinute", LoginPerMinute.ToString());
-        builder.UseSetting("RateLimit:RegisterPerMinute", "10000");
+        builder.UseSetting("RateLimit:RegisterPerMinute", RegisterPerMinute.ToString());
         // Thêm controller chỉ dùng cho test để kiểm tra phân quyền
         builder.ConfigureTestServices(services =>
             services.AddControllers().AddApplicationPart(typeof(ApiFactory).Assembly));
