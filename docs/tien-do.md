@@ -2,11 +2,11 @@
 
 Cập nhật: 30/12/2026. Số mục theo báo cáo rà soát khung.
 
-**Trạng thái: bước 1 và 2 đã xong. Bước 3 đã làm trên `lesydai`, chờ người dùng thử, chưa gộp.**
+**Trạng thái: bước 1, 2, 3 đã xong. Đã gộp vào `develop`, `main` chưa nhận bước 3.**
 
 ## Đang ở đâu (ngày 30/12/2026)
-**Đầu phiên này `main`, `develop`, `lesydai` của cả 2 repo đã khớp nhau.** Code bước 3 chỉ nằm
-trên `lesydai`.
+**Người dùng đã thử bước 3 và nói "đạt".** `lesydai` đã gộp vào `develop` ở cả 2 repo.
+`main` giữ nguyên, chỉ gộp khi người dùng yêu cầu. Không có code dở.
 
 **Bước 3 đã làm**
 - Màn Đăng ký: họ tên, tên đăng nhập, mật khẩu, nhập lại mật khẩu; lỗi tiếng Việt dưới từng ô;
@@ -15,7 +15,7 @@ trên `lesydai`.
 - Thêm test đăng ký, đăng nhập (`RegisterTests.cs`): tổng 37/37 đạt.
 - Đã thử trên Chrome, dùng CSDL `WarehouseTest`; CSDL `Warehouse` không đổi.
 
-**Đang chờ người dùng:** dùng thử và nói "đạt", rồi mới gộp `lesydai` vào `develop`.
+**Việc tiếp theo:** bước 4, quản lý tài khoản. Chờ người dùng yêu cầu mới làm.
 
 **Chưa làm:** quản lý tài khoản (bước 4). Muốn kích hoạt tài khoản hiện chưa có màn hình.
 
@@ -26,7 +26,7 @@ Làm tuần tự, không nhảy bước.
 |---|---|---|
 | 1 | Vá nền | Xong |
 | 2 | Test tự động và GitHub Actions | Xong |
-| 3 | Đăng nhập, đăng ký hoàn chỉnh | Chờ dùng thử |
+| 3 | Đăng nhập, đăng ký hoàn chỉnh | Xong |
 | 4 | Quản lý tài khoản (Admin kích hoạt, khóa) | Chưa làm |
 | 5 | Hàng hóa (thêm, sửa, danh sách, tìm kiếm) | Chưa làm |
 | 6 | Phiếu nhập kho | Chưa làm |
