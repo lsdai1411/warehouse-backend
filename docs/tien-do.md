@@ -1,28 +1,23 @@
 # Tiến độ đồ án Quản lý kho hàng
 
-Cập nhật: 29/12/2026. Số mục theo báo cáo rà soát khung.
+Cập nhật: 30/12/2026. Số mục theo báo cáo rà soát khung.
 
-**Trạng thái: bước 1 và 2 đã xong. Cả 3 đợt vá đã gộp từ `lesydai` vào `develop`, `main` chưa đổi.**
+**Trạng thái: bước 1 và 2 đã xong. Bước 3 đã làm trên `lesydai`, chờ người dùng thử, chưa gộp.**
 
-## Đang ở đâu (dừng nghỉ ngày 29/12/2026)
-**Đã xong bước 1 và 2. Chưa bắt đầu bước 3. Không có code dở.**
+## Đang ở đâu (ngày 30/12/2026)
+**Đầu phiên này `main`, `develop`, `lesydai` của cả 2 repo đã khớp nhau.** Code bước 3 chỉ nằm
+trên `lesydai`.
 
-**Đã xong và đã thử**
-- Vá nền 3 đợt: token, ràng buộc CSDL, UTC, giới hạn đăng nhập, lỗi 400 tiếng Việt, đồng bộ tab.
-- 25/25 test back-end; GitHub Actions xanh trên `develop` ở cả 2 repo. Người dùng đã nói "đạt".
+**Bước 3 đã làm**
+- Màn Đăng ký: họ tên, tên đăng nhập, mật khẩu, nhập lại mật khẩu; lỗi tiếng Việt dưới từng ô;
+  báo trùng tên, 429, mất kết nối. Xong thì về Đăng nhập và báo chờ kích hoạt.
+- Đăng nhập và Đăng ký chặn gửi trùng. API không đổi.
+- Thêm test đăng ký, đăng nhập (`RegisterTests.cs`): tổng 37/37 đạt.
+- Đã thử trên Chrome, dùng CSDL `WarehouseTest`; CSDL `Warehouse` không đổi.
 
-**Đã có sẵn cho bước 3** (chưa phải hoàn chỉnh)
-- API `register`, `login`, `me`; màn Đăng nhập chạy thật.
-- Màn Đăng ký mới chỉ có tiêu đề; front-end chưa gọi API `register`.
+**Đang chờ người dùng:** dùng thử và nói "đạt", rồi mới gộp `lesydai` vào `develop`.
 
-**Việc tiếp theo:** bước 3, đăng nhập và đăng ký hoàn chỉnh. Chờ người dùng yêu cầu mới làm.
-
-**Trạng thái nhánh:** `develop` chứa toàn bộ code. `lesydai` backend có thêm các commit tài liệu
-(kế hoạch, ghi chú này) chưa gộp vào `develop`. `main` chưa nhận bản vá.
-
-**Đang chờ người dùng**
-- Yêu cầu bắt đầu bước 3.
-- Quyết định khi nào gộp `develop` vào `main`.
+**Chưa làm:** quản lý tài khoản (bước 4). Muốn kích hoạt tài khoản hiện chưa có màn hình.
 
 ## Kế hoạch
 Làm tuần tự, không nhảy bước.
@@ -31,7 +26,7 @@ Làm tuần tự, không nhảy bước.
 |---|---|---|
 | 1 | Vá nền | Xong |
 | 2 | Test tự động và GitHub Actions | Xong |
-| 3 | Đăng nhập, đăng ký hoàn chỉnh | Chưa làm |
+| 3 | Đăng nhập, đăng ký hoàn chỉnh | Chờ dùng thử |
 | 4 | Quản lý tài khoản (Admin kích hoạt, khóa) | Chưa làm |
 | 5 | Hàng hóa (thêm, sửa, danh sách, tìm kiếm) | Chưa làm |
 | 6 | Phiếu nhập kho | Chưa làm |
